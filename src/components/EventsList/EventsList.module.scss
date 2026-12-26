@@ -1,4 +1,14 @@
 .EventsList {
+    th {
+        font-size: 12px;
+        line-height: 15px;
+    }
+
+    td {
+        font-size: 12px;
+        line-height: 15px;
+    }
+
     .Title {
         margin: 0 0 20px;
     }
@@ -35,7 +45,6 @@
 
     .EventsListTable {
         width: 100%;
-        min-width: 1358px;
         table-layout: fixed;
         border: 1px solid #dee2e6;
         border-radius: 5px;
@@ -66,15 +75,15 @@
             }
 
             &:nth-child(6) {
-                width: 265px;
-            }
-
-            &:nth-child(7) {
                 width: 150px;
             }
 
+            &:nth-child(7) {
+                width: 90px;
+            }
+
             &:nth-child(8) {
-                width: 120px;
+                width: 110px;
             }
         }
 
