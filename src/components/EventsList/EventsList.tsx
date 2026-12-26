@@ -348,7 +348,7 @@ export const EventsList: FC = () => {
                                                         ''
                                                     )}
                                                 </Table.Td>
-                                                <Table.Td>{new Date(createdAt).toLocaleString('ru-RU')}</Table.Td>
+                                                <Table.Td>{new Date(createdAt).toLocaleDateString('ru-RU')}</Table.Td>
                                                 <Table.Td>
                                                     <ActionIcon
                                                         size='lg'
