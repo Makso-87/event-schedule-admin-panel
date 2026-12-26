@@ -9,7 +9,7 @@ let envFile;
 
 try {
     envFile = fs.readFileSync(path.resolve(appDirectory, '.env'), { encoding: 'utf8' });
-} catch (err) {
+} catch {
     envFile = '';
 }
 

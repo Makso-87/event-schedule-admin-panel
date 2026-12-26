@@ -10,8 +10,6 @@ import { getCategories } from '../../api/getCategories';
 import { useAppDispatch, useAppSelector } from '../../hooks/redux-toolkit-hooks';
 import { createEvent } from '../../api/createEvent';
 import { getDateObject } from '../../utils/getDateObject';
-import { getEvents } from '../../api/getEvents';
-import { setEvents } from '../../store/slices/eventsListSlice';
 
 export const NewEventPage = () => {
     const [stateName, setStateName] = useState('');
@@ -89,8 +87,6 @@ export const NewEventPage = () => {
             });
 
             if (data) {
-                const eventsList = await getEvents();
-                dispatch(setEvents(eventsList));
                 navigate(ROUTE_EVENTS_PAGE);
             } else {
                 errors.forEach((error) => errorsList.add(error));
@@ -103,14 +99,14 @@ export const NewEventPage = () => {
     useEffect(() => {
         if (!categories.length) {
             (async () => {
-                const { categories, errors } = await getCategories();
+                const { categories } = await getCategories();
 
                 if (categories) {
                     dispatch(setCategories(categories));
                 }
             })();
         }
-    }, []);
+    }, [categories.length, dispatch]);
 
     return (
         <div className={classes.NewEventPage}>
@@ -127,11 +123,7 @@ export const NewEventPage = () => {
                         input={item}
                         value={states[item.name].state}
                         categoriesSelectData={categoriesSelectData}
-                        handler={(arg: InputEvent | string) => {
-                            states[item.name].setState(
-                                typeof arg !== 'string' ? (arg.currentTarget as HTMLInputElement).value : arg,
-                            );
-                        }}
+                        handler={(value) => states[item.name].setState(value)}
                     />
                 );
             })}
@@ -143,7 +135,11 @@ export const NewEventPage = () => {
             {errors.length ? (
                 <div className={classes.Errors}>
                     {errors.map((error) => {
-                        return <p className={classes.ErrorsItem}>{error.message}</p>;
+                        return (
+                            <p key={error.message} className={classes.ErrorsItem}>
+                                {error.message}
+                            </p>
+                        );
                     })}
                 </div>
             ) : null}

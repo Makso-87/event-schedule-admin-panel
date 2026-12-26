@@ -1,2 +1,4 @@
-schema: http://localhost:16108/api
-documents: '**/*.graphql'
+schema: ./schema.graphql
+documents:
+  - 'src/graphql/**/*.{gql,graphql}'
+  - 'src/generated/graphql.ts'

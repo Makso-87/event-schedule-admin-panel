@@ -1,0 +1,22 @@
+query SearchEvents($filter: EventFilterInput, $sort: EventSortInput, $pagination: PaginationInput) {
+    searchEvents(filter: $filter, sort: $sort, pagination: $pagination) {
+        total
+        totalPages
+        events {
+            id
+            name
+            startDate
+            startTime
+            endTime
+            place
+            url
+            lent
+            createdAt
+            category {
+                id
+                name
+                color
+            }
+        }
+    }
+}

@@ -1,5 +1,6 @@
 import React from 'react';
 import { EInputType, EResponseStatus } from './enums';
+import type { EventSortInput } from './generated/graphql';
 
 export interface IRootPagesProps {
     setPage: React.Dispatch<React.SetStateAction<string>>;
@@ -53,6 +54,7 @@ export interface IEvent {
     url: string;
     lent: string;
     category: ICategory;
+    createdAt: string;
 }
 
 export interface IEventPageProps {
@@ -73,6 +75,17 @@ export interface ICategoriesState {
 }
 export interface IEventsState {
     events: IEvent[];
+    options: IEventsListOptions;
+}
+
+export interface IEventsListOptions {
+    search: string;
+    categoryIds: string[];
+    dateFrom: string | null;
+    dateTo: string | null;
+    sort: EventSortInput | null;
+    page: number;
+    pageSize: number;
 }
 
 export interface IEventState {

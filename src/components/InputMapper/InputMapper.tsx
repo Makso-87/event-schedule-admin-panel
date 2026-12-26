@@ -1,4 +1,4 @@
-import React, { ChangeEventHandler } from 'react';
+import React from 'react';
 import { ColorInput, Select, Textarea, TextInput } from '@mantine/core';
 import { DatePickerInput, TimeInput } from '@mantine/dates';
 import '@mantine/dates/styles.css';
@@ -14,7 +14,7 @@ export const InputMapper = ({
     categoriesSelectData,
 }: {
     input: IInput;
-    handler: (arg: InputEvent | string) => void | ChangeEventHandler<HTMLInputElement>;
+    handler: (value: string) => void;
     value: string;
     categoriesSelectData?: string[];
 }) => {
@@ -27,8 +27,7 @@ export const InputMapper = ({
                 label={label}
                 placeholder={placeholder}
                 value={value ?? defaultValue}
-                // @ts-ignore
-                onChange={handler as ChangeEventHandler}
+                onChange={(event) => handler(event.currentTarget.value)}
                 required={required}
                 className={classes.Input}
             />
@@ -39,8 +38,7 @@ export const InputMapper = ({
                 label={label}
                 placeholder={placeholder}
                 value={value ?? defaultValue}
-                // @ts-ignore
-                onChange={handler as ChangeEventHandler}
+                onChange={(event) => handler(event.currentTarget.value)}
                 required={required}
                 className={classes.Input}
             />
@@ -50,7 +48,7 @@ export const InputMapper = ({
                 name={name}
                 label={label}
                 placeholder={placeholder}
-                onChange={handler}
+                onChange={(date) => handler(date ?? '')}
                 firstDayOfWeek={0}
                 highlightToday={true}
                 locale={'ru'}
@@ -72,8 +70,7 @@ export const InputMapper = ({
                 name={name}
                 label={label}
                 value={value}
-                // @ts-ignore
-                onChange={handler as ChangeEventHandler}
+                onChange={(event) => handler(event.currentTarget.value)}
                 required={required}
                 className={classes.Input}
             />
@@ -96,7 +93,7 @@ export const InputMapper = ({
                 value={value}
                 placeholder={placeholder}
                 data={categoriesSelectData}
-                onChange={handler}
+                onChange={(selected) => handler(selected ?? '')}
                 required={required}
                 className={classes.Input}
             />

@@ -17,13 +17,13 @@ export const CategoriesPage = () => {
 
     useEffect(() => {
         (async () => {
-            const { categories, errors } = await getCategories();
+            const { categories } = await getCategories();
 
             if (categories) {
                 dispatch(setCategories(categories));
             }
         })();
-    }, []);
+    }, [dispatch]);
 
     return (
         <div className={classes.CategoriesPage}>

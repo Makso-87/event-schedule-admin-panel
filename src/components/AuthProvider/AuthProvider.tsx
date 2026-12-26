@@ -9,7 +9,7 @@ export const AuthProvider: FC<TProps> = ({ children }) => {
         (async () => {
             await checkTokenAndFetchUser();
         })();
-    }, []);
+    }, [checkTokenAndFetchUser]);
 
     return <>{children}</>;
 };

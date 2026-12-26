@@ -7,8 +7,36 @@
         margin: 0 0 20px;
     }
 
+    .SortHeader {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .SortArrow {
+        flex-shrink: 0;
+    }
+
+    .TableContainer {
+        position: relative;
+        min-height: 160px;
+    }
+
+    .LoadingOverlay {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.7);
+        cursor: wait;
+    }
+
     .EventsListTable {
         width: 100%;
+        min-width: 1358px;
+        table-layout: fixed;
         border: 1px solid #dee2e6;
         border-radius: 5px;
 
@@ -17,12 +45,53 @@
         }
 
         th {
-            &:last-child {
-                width: 14%;
+            &:nth-child(1) {
+                width: 210px;
+            }
+
+            &:nth-child(2) {
+                width: auto;
+            }
+
+            &:nth-child(3) {
+                width: 140px;
+            }
+
+            &:nth-child(4) {
+                width: 165px;
+            }
+
+            &:nth-child(5) {
+                width: 108px;
+            }
+
+            &:nth-child(6) {
+                width: 265px;
+            }
+
+            &:nth-child(7) {
+                width: 150px;
+            }
+
+            &:nth-child(8) {
+                width: 120px;
             }
         }
 
+        th,
         td {
+            box-sizing: border-box;
+            overflow-wrap: anywhere;
+        }
+
+        td {
+            &:nth-child(6) a {
+                display: block;
+                overflow: hidden;
+                white-space: nowrap;
+                text-overflow: ellipsis;
+            }
+
             &:last-child {
                 text-align: center;
             }

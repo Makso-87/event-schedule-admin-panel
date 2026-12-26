@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { ReactElement } from 'react';
 import classes from './ConfirmPopup.module.scss';
-import { Button } from '@mantine/core';
+import { Button, Popover } from '@mantine/core';
 
 export const ConfirmPopup = ({
     layout,
+    target,
+    opened,
     successClickHandler,
     cancelClickHandler,
     title,
@@ -12,6 +14,8 @@ export const ConfirmPopup = ({
     buttonCancelText,
 }: {
     layout?: boolean;
+    target?: ReactElement;
+    opened?: boolean;
     title?: string;
     text?: string;
     buttonSuccessText?: string;
@@ -20,12 +24,12 @@ export const ConfirmPopup = ({
     cancelClickHandler?: () => void;
 }) => {
     const popup = (
-        <div className={classes.ConfirmPopup}>
+        <div className={`${classes.ConfirmPopup} ${target ? classes.InPopover : ''}`}>
             {title ? <h3 className={classes.Title}>{title}</h3> : null}
             {text ? <p className={classes.Text}>{text}</p> : null}
 
             <div className={classes.Buttons}>
-                <Button variant='default' onClick={cancelClickHandler} className={classes.Button}>
+                <Button data-autofocus variant='default' onClick={cancelClickHandler} className={classes.Button}>
                     {buttonCancelText}
                 </Button>
 
@@ -35,6 +39,27 @@ export const ConfirmPopup = ({
             </div>
         </div>
     );
+
+    if (target) {
+        return (
+            <Popover
+                opened={opened}
+                onChange={(nextOpened) => {
+                    if (!nextOpened) cancelClickHandler?.();
+                }}
+                position='bottom-end'
+                width={420}
+                withinPortal
+                trapFocus
+                returnFocus
+                shadow='md'
+                styles={{ dropdown: { padding: 0, maxWidth: 'calc(100vw - 24px)' } }}
+            >
+                <Popover.Target>{target}</Popover.Target>
+                <Popover.Dropdown>{popup}</Popover.Dropdown>
+            </Popover>
+        );
+    }
 
     return layout ? <div className={classes.ConfirmPopupLayout}>{popup}</div> : popup;
 };

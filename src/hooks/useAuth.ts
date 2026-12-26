@@ -1,3 +1,4 @@
+import { useCallback } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { getPathFrom } from '../utils/getPathFrom';
 import { getUser } from '../api/getUser';
@@ -15,7 +16,7 @@ export const useAuth = () => {
     const from = getPathFrom(location);
     const currentUser = useAppSelector((state) => state.user.user);
     const dispatch = useAppDispatch();
-    const fetchUser = async () => {
+    const fetchUser = useCallback(async () => {
         dispatch(setUser({ user: null, errors: [], status: EResponseStatus.Loading }));
         const { user, errors } = await getUser();
 
@@ -24,16 +25,16 @@ export const useAuth = () => {
         } else {
             dispatch(setUser({ user, errors, status: EResponseStatus.Error }));
         }
-    };
+    }, [dispatch]);
 
-    const checkTokenAndFetchUser = async () => {
+    const checkTokenAndFetchUser = useCallback(async () => {
         const token = localStorage.getItem(AUTH_TOKEN_TEXT);
 
         if (token && !currentUser) {
             await fetchUser();
             navigate(from, { replace: true });
         }
-    };
+    }, [currentUser, fetchUser, from, navigate]);
 
     const login = async (loginData: ILoginData): Promise<ILoginResponseData> => {
         const { token, errors } = await getAuthToken(loginData);
