@@ -5,8 +5,13 @@
   "scripts": {
     "dev": "webpack serve",
     "build": "webpack build --config webpack.config.js",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --max-warnings 0 --fix",
+    "typecheck": "tsc --noEmit",
     "start": "node src/server.js",
-    "graphql-gen": "graphql-codegen"
+    "graphql-gen": "graphql-codegen",
+    "graphql:schema": "node scripts/update-graphql-schema.cjs",
+    "graphql:check": "node scripts/check-graphql.cjs"
   },
   "repository": {
     "type": "git",
@@ -36,16 +41,20 @@
     "react-router-dom": "^7.6.0"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@graphql-codegen/cli": "^6.1.0",
     "@graphql-codegen/typescript": "^5.0.6",
     "@graphql-codegen/typescript-operations": "^5.0.6",
     "@graphql-codegen/typescript-react-apollo": "^4.3.3",
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
     "@types/react-flatpickr": "^3.8.11",
     "css-loader": "^7.1.2",
     "eslint": "^9.15.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
     "file-loader": "^6.2.0",
+    "globals": "^16.5.0",
     "html-webpack-plugin": "^5.6.3",
     "prettier": "^3.3.3",
     "resolve-url-loader": "^5.0.0",
@@ -54,6 +63,7 @@
     "style-loader": "^4.0.0",
     "ts-loader": "^9.5.1",
     "typescript": "^5.6.3",
+    "typescript-eslint": "^8.77.0",
     "webpack": "^5.96.1",
     "webpack-cli": "^5.1.4",
     "webpack-dev-server": "^5.1.0"

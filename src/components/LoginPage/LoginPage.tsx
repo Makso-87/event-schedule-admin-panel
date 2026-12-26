@@ -70,7 +70,11 @@ export const LoginPage = () => {
                 {errorsList.length ? (
                     <div className={classes.ErrorsContainer}>
                         {errorsList.map((error) => {
-                            return <div className={classes.ErrorMessage}>{error.message}</div>;
+                            return (
+                                <div key={error.message} className={classes.ErrorMessage}>
+                                    {error.message}
+                                </div>
+                            );
                         })}
                     </div>
                 ) : null}

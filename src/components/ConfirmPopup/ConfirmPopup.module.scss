@@ -20,6 +20,13 @@
     transform: translateY(-50%);
     border-radius: 5px;
 
+    &.InPopover {
+        position: static;
+        transform: none;
+        box-shadow: none;
+        overflow-wrap: anywhere;
+    }
+
     .Title {
         text-align: center;
         margin: 0 0 5px;

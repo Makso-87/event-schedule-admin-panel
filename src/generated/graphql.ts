@@ -14,6 +14,7 @@ export type Scalars = {
   Boolean: { input: boolean; output: boolean; }
   Int: { input: number; output: number; }
   Float: { input: number; output: number; }
+  /** A date-time string at UTC, such as 2007-12-03T10:15:30Z, compliant with the `date-time` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar.This scalar is serialized to a string in ISO 8601 format and parsed from a string in ISO 8601 format. */
   DateTimeISO: { input: any; output: any; }
 };
 
@@ -82,6 +83,35 @@ export type EventCategory = {
   updatedAt: Scalars['DateTimeISO']['output'];
 };
 
+export type EventFilterInput = {
+  categoryId?: InputMaybe<Scalars['String']['input']>;
+  categoryIds?: InputMaybe<Array<Scalars['String']['input']>>;
+  dateFrom?: InputMaybe<Scalars['String']['input']>;
+  dateTo?: InputMaybe<Scalars['String']['input']>;
+  search?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** Поле для сортировки событий */
+export enum EventSortField {
+  Category = 'CATEGORY',
+  CreatedAt = 'CREATED_AT',
+  Name = 'NAME',
+  Place = 'PLACE',
+  StartDate = 'START_DATE'
+}
+
+export type EventSortInput = {
+  direction?: SortDirection;
+  field: EventSortField;
+};
+
+export type EventsResponse = {
+  __typename?: 'EventsResponse';
+  events: Array<Event>;
+  total: Scalars['Int']['output'];
+  totalPages: Scalars['Int']['output'];
+};
+
 export type LoginInput = {
   email?: InputMaybe<Scalars['String']['input']>;
   password: Scalars['String']['input'];
@@ -146,13 +176,32 @@ export type MutationUpdateEventArgs = {
   input: UpdateEventInput;
 };
 
+export type PaginationInput = {
+  skip?: Scalars['Int']['input'];
+  take?: Scalars['Int']['input'];
+};
+
 export type Query = {
   __typename?: 'Query';
   categories: Array<EventCategory>;
   events: Array<Event>;
   me: User;
+  searchEvents: EventsResponse;
   users: Array<User>;
 };
+
+
+export type QuerySearchEventsArgs = {
+  filter?: InputMaybe<EventFilterInput>;
+  pagination?: InputMaybe<PaginationInput>;
+  sort?: InputMaybe<EventSortInput>;
+};
+
+/** Направление сортировки */
+export enum SortDirection {
+  Asc = 'ASC',
+  Desc = 'DESC'
+}
 
 export type UpdateEventCategoryInput = {
   color: Scalars['String']['input'];
@@ -249,12 +298,21 @@ export type CategoriesQuery = { __typename?: 'Query', categories: Array<{ __type
 export type EventsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type EventsQuery = { __typename?: 'Query', events: Array<{ __typename?: 'Event', id: string, name: string, startDate: any, startTime?: string | null, endTime?: string | null, place: string, url?: string | null, lent?: string | null, category: { __typename?: 'EventCategory', id: string, name: string, color: string } }> };
+export type EventsQuery = { __typename?: 'Query', events: Array<{ __typename?: 'Event', id: string, name: string, startDate: any, startTime?: string | null, endTime?: string | null, place: string, url?: string | null, lent?: string | null, createdAt: any, category: { __typename?: 'EventCategory', id: string, name: string, color: string } }> };
 
 export type MeQueryVariables = Exact<{ [key: string]: never; }>;
 
 
 export type MeQuery = { __typename?: 'Query', me: { __typename?: 'User', id: string, firstName: string, middleName: string, lastName: string, email: string, phone: string } };
+
+export type SearchEventsQueryVariables = Exact<{
+  filter?: InputMaybe<EventFilterInput>;
+  sort?: InputMaybe<EventSortInput>;
+  pagination?: InputMaybe<PaginationInput>;
+}>;
+
+
+export type SearchEventsQuery = { __typename?: 'Query', searchEvents: { __typename?: 'EventsResponse', total: number, totalPages: number, events: Array<{ __typename?: 'Event', id: string, name: string, startDate: any, startTime?: string | null, endTime?: string | null, place: string, url?: string | null, lent?: string | null, createdAt: any, category: { __typename?: 'EventCategory', id: string, name: string, color: string } }> } };
 
 export type UsersQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -382,6 +440,7 @@ export const EventsDocument = gql`
     place
     url
     lent
+    createdAt
     category {
       id
       name
@@ -404,6 +463,31 @@ export const MeDocument = gql`
 }
     `;
 export type MeQueryResult = Apollo.QueryResult<MeQuery, MeQueryVariables>;
+export const SearchEventsDocument = gql`
+    query SearchEvents($filter: EventFilterInput, $sort: EventSortInput, $pagination: PaginationInput) {
+  searchEvents(filter: $filter, sort: $sort, pagination: $pagination) {
+    total
+    totalPages
+    events {
+      id
+      name
+      startDate
+      startTime
+      endTime
+      place
+      url
+      lent
+      createdAt
+      category {
+        id
+        name
+        color
+      }
+    }
+  }
+}
+    `;
+export type SearchEventsQueryResult = Apollo.QueryResult<SearchEventsQuery, SearchEventsQueryVariables>;
 export const UsersDocument = gql`
     query Users {
   users {

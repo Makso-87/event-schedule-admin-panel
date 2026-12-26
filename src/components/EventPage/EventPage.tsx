@@ -3,7 +3,8 @@ import classes from './EventPage.module.scss';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ROUTE_EVENTS_PAGE, setOfInputsEvent } from '../../constants';
 import { useAppDispatch, useAppSelector } from '../../hooks/redux-toolkit-hooks';
-import { Button } from '@mantine/core';
+import { Alert, Button, Loader } from '@mantine/core';
+import { IEvent } from '../../interfaces';
 import { InputMapper } from '../InputMapper/InputMapper';
 import { getCategories } from '../../api/getCategories';
 import { setCategories } from '../../store/slices/categoriesListSlice';
@@ -15,12 +16,40 @@ import { updateEvent } from '../../api/updateEvent';
 import { hasDifferenceShallow } from '../../utils/hasDifference';
 
 export const EventPage = () => {
+    const { id } = useParams();
+    const dispatch = useAppDispatch();
+    const event = useAppSelector((state) => state.eventsList.events.find((item) => item.id === id));
+    const [loadError, setLoadError] = useState('');
+
+    useEffect(() => {
+        if (event) return;
+        let active = true;
+        setLoadError('');
+        getEvents()
+            .then((events) => {
+                if (!active) return;
+                const selectedEvent = events.find((item) => item.id === id);
+                if (selectedEvent) dispatch(setEvents([selectedEvent]));
+                else setLoadError('Событие не найдено');
+            })
+            .catch(() => {
+                if (active) setLoadError('Не удалось загрузить событие');
+            });
+        return () => {
+            active = false;
+        };
+    }, [id, event, dispatch]);
+
+    if (loadError) return <Alert color='red'>{loadError}</Alert>;
+    if (!event) return <Loader />;
+    return <EventForm key={event.id} event={event} />;
+};
+
+const EventForm = ({ event }: { event: IEvent }) => {
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
     const { id } = useParams();
-    const events = useAppSelector((state) => state.eventsList.events);
-    const { name, category, startDate, startTime, endTime, lent, url, place } =
-        events.find((event) => event.id === id) || {};
+    const { name, category, startDate, startTime, endTime, lent, url, place } = event;
 
     const categories = useAppSelector((state) => state.categoriesList.categories);
     const categoriesSelectData = categories.map((item) => item.name);
@@ -123,8 +152,6 @@ export const EventPage = () => {
             });
 
             if (data) {
-                const eventsList = await getEvents();
-                dispatch(setEvents(eventsList));
                 navigate(ROUTE_EVENTS_PAGE);
             } else {
                 errors.forEach((error: Error) => errorsList.add(error));
@@ -137,14 +164,14 @@ export const EventPage = () => {
     useEffect(() => {
         if (!categories.length) {
             (async () => {
-                const { categories, errors } = await getCategories();
+                const { categories } = await getCategories();
 
                 if (categories) {
                     dispatch(setCategories(categories));
                 }
             })();
         }
-    }, []);
+    }, [categories.length, dispatch]);
 
     return (
         <div className={classes.EventPage}>
@@ -161,11 +188,7 @@ export const EventPage = () => {
                         input={item}
                         value={states[item.name].state}
                         categoriesSelectData={categoriesSelectData}
-                        handler={(arg: InputEvent | string) => {
-                            states[item.name].setState(
-                                typeof arg !== 'string' ? (arg.currentTarget as HTMLInputElement).value : arg,
-                            );
-                        }}
+                        handler={(value) => states[item.name].setState(value)}
                     />
                 );
             })}
@@ -177,7 +200,11 @@ export const EventPage = () => {
             {errors.length ? (
                 <div className={classes.Errors}>
                     {errors.map((error) => {
-                        return <p className={classes.ErrorsItem}>{error.message}</p>;
+                        return (
+                            <p key={error.message} className={classes.ErrorsItem}>
+                                {error.message}
+                            </p>
+                        );
                     })}
                 </div>
             ) : null}

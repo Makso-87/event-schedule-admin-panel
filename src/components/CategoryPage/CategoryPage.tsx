@@ -101,11 +101,7 @@ export const CategoryPage = () => {
                         key={item.name}
                         input={item}
                         value={states[item.name].state}
-                        handler={(arg: InputEvent | string) => {
-                            states[item.name].setState(
-                                typeof arg !== 'string' ? (arg.currentTarget as HTMLInputElement).value : arg,
-                            );
-                        }}
+                        handler={(value) => states[item.name].setState(value)}
                     />
                 );
             })}

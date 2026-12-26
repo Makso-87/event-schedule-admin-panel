@@ -26,11 +26,14 @@ export const CategoriesList: FC<ICategoriesPageProps> = ({ categories }) => {
         navigate(ROUTE_NEW_CATEGORY_PAGE);
     };
 
-    const deleteCategory = useCallback(async (id: string) => {
-        await deleteCategories([id]);
-        const { categories } = await getCategories();
-        dispatch(setCategories(categories));
-    }, []);
+    const deleteCategory = useCallback(
+        async (id: string) => {
+            await deleteCategories([id]);
+            const { categories } = await getCategories();
+            dispatch(setCategories(categories));
+        },
+        [dispatch],
+    );
 
     return (
         <div className={classes.CategoriesList}>
@@ -73,26 +76,29 @@ export const CategoriesList: FC<ICategoriesPageProps> = ({ categories }) => {
                                               <AiFillEdit size='24' className={classes.Icon} />
                                           </ActionIcon>
 
-                                          <ActionIcon
-                                              size='lg'
-                                              variant='default'
-                                              aria-label='Delete'
-                                              className={cn(classes.ActionIconButton, classes.DeleteEventButton)}
-                                              onClick={() => setShowConfirmDeletePopup(id)}
-                                          >
-                                              <AiFillDelete size='24' className={classes.Icon} />
-                                          </ActionIcon>
-
-                                          {showConfirmDeletePopup === id ? (
-                                              <ConfirmPopup
-                                                  title={'Вы действительно хотите удалить категорию?'}
-                                                  text={`"${categories.find((category) => category.id === id).name}"`}
-                                                  buttonSuccessText='Да'
-                                                  buttonCancelText='Нет'
-                                                  successClickHandler={() => deleteCategory(id)}
-                                                  cancelClickHandler={() => setShowConfirmDeletePopup(null)}
-                                              />
-                                          ) : null}
+                                          <ConfirmPopup
+                                              opened={showConfirmDeletePopup === id}
+                                              target={
+                                                  <ActionIcon
+                                                      size='lg'
+                                                      variant='default'
+                                                      aria-label='Delete'
+                                                      className={cn(
+                                                          classes.ActionIconButton,
+                                                          classes.DeleteEventButton,
+                                                      )}
+                                                      onClick={() => setShowConfirmDeletePopup(id)}
+                                                  >
+                                                      <AiFillDelete size='24' className={classes.Icon} />
+                                                  </ActionIcon>
+                                              }
+                                              title={'Вы действительно хотите удалить категорию?'}
+                                              text={`"${categories.find((category) => category.id === id).name}"`}
+                                              buttonSuccessText='Да'
+                                              buttonCancelText='Нет'
+                                              successClickHandler={() => deleteCategory(id)}
+                                              cancelClickHandler={() => setShowConfirmDeletePopup(null)}
+                                          />
                                       </Table.Td>
                                   </Table.Tr>
                               );
