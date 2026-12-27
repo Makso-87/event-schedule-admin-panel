@@ -18,13 +18,17 @@ export interface ITokenResponseData {
 }
 
 export interface IUserResponseData {
-    user: IUser;
+    user: IUser | null;
     errors: Error[];
 }
 
 export interface ILoginResponseData {
     status: EResponseStatus;
-    errors?: Error[];
+    errors?: IAuthError[];
+}
+
+export interface IAuthError {
+    message: string;
 }
 
 export interface IUser {
@@ -99,7 +103,7 @@ export interface ICategoryState {
 export interface IUserState {
     user: IUser | null;
     status: EResponseStatus;
-    errors: Error[];
+    errors: IAuthError[];
 }
 export interface IInput {
     name: string;
